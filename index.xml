@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0">
+    <channel>
+      <title>주원의 연구 노트</title>
+      <link>https://2ju1.github.io</link>
+      <description>최근 10 건 on 주원의 연구 노트</description>
+      <generator>Quartz -- quartz.jzhao.xyz</generator>
+      <item>
+    <title>성장 지도</title>
+    <link>https://2ju1.github.io/growth</link>
+    <guid>https://2ju1.github.io/growth</guid>
+    <description><![CDATA[ 개념별 숙련도. 단계: 봤음 → 써봤음 → 설명 가능 → 가르칠 수 있음. 개념수준증거갱신Speculative Decoding●●●○ 설명 가능02026-12-10CUDA Graphs●●○○ 써봤음02026-12-10. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 14:00:33 GMT</pubDate>
+  </item><item>
+    <title>주원의 연구 노트</title>
+    <link>https://2ju1.github.io/</link>
+    <guid>https://2ju1.github.io/</guid>
+    <description><![CDATA[ LLM 시스템, 그중에서도 RL post-training과 효율적인 inference serving을 공부하고 만드는 기록입니다. 프로젝트 진행 중서버리스 LLM cold-start 최적화vLLM 기반 서빙 시스템 연구. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 14:00:33 GMT</pubDate>
+  </item><item>
+    <title>CUDA Graphs</title>
+    <link>https://2ju1.github.io/concepts/CUDA-Graphs</link>
+    <guid>https://2ju1.github.io/concepts/CUDA-Graphs</guid>
+    <description><![CDATA[ 커널 launch 시퀀스를 한 번 캡처해 두고 통째로 replay해 CPU launch overhead를 없앤다. 핵심 디코딩처럼 작은 커널이 많이 반복되는 구간에서 효과가 크다. 함정·제약 캡처 시점의 메모리 주소와 제어 흐름이 고정된다. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Speculative Decoding</title>
+    <link>https://2ju1.github.io/concepts/Speculative-Decoding</link>
+    <guid>https://2ju1.github.io/concepts/Speculative-Decoding</guid>
+    <description><![CDATA[ 작은 draft 모델이 여러 토큰을 제안하고 큰 모델이 한 번에 검증한다. 핵심 수락률이 높을수록 이득. 출력 분포는 target 모델과 같게 유지된다. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>Spotify 글로벌 확산 분석</title>
+    <link>https://2ju1.github.io/projects/Spotify-%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%99%95%EC%82%B0-%EB%B6%84%EC%84%9D</link>
+    <guid>https://2ju1.github.io/projects/Spotify-%EA%B8%80%EB%A1%9C%EB%B2%8C-%ED%99%95%EC%82%B0-%EB%B6%84%EC%84%9D</guid>
+    <description><![CDATA[  국가별 Spotify 차트(Data 1)와 고차원 음향 데이터(Data 2)로 음악 확산을 분석한다. 지금 단계 팀원별 안을 종합해 최종 방향을 정하는 중. 내 역할 TODO. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>이화 공지 알림봇</title>
+    <link>https://2ju1.github.io/projects/%EC%9D%B4%ED%99%94-%EA%B3%B5%EC%A7%80-%EC%95%8C%EB%A6%BC%EB%B4%87</link>
+    <guid>https://2ju1.github.io/projects/%EC%9D%B4%ED%99%94-%EA%B3%B5%EC%A7%80-%EC%95%8C%EB%A6%BC%EB%B4%87</guid>
+    <description><![CDATA[  학교 공지를 크롤링해 중요한 것만 Telegram으로 보내준다. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+  </item>
+    </channel>
+  </rss>
