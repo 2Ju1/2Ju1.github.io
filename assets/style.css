@@ -151,3 +151,7 @@ a.tile:hover{transform:translateY(-3px);color:var(--ink)}
 .callout p{margin:4px 0}.callout ul{margin:0}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:140px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--body)}
 footer nav{display:flex;gap:28px}
+
+.prose mark{background:#f6e2dc;color:inherit;padding:0 2px;border-radius:2px}
+.prose pre.mermaid{background:none;text-align:center}
+.prose h3{font-size:18px;margin:32px 0 8px}

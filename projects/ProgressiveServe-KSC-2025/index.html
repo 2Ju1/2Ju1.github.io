@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
-<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a></nav></header>
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#cv">CV</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a><a href="/#about">About</a></nav></header>
 <section class="art-h"><a class="crumb" href="/projects/">← PROJECTS / PROGRESSIVESERVE-KSC25</a><h1>ProgressiveServe</h1><p>모델 전체를 다 올릴 때까지 기다리지 않고, 가지치기한 작은 모델로 먼저 응답한 뒤 빠진 레이어를 백그라운드에서 채워 원래 모델로 돌아간다.</p></section><section class="metabar"><div><small>상태</small><span><span style="align-self:flex-start;padding:3px 10px;border-radius:99px;background:#a089a1;color:#2e2228;font-size:13px;font-weight:500">완료</span></span></div><div><small>기간</small><span>2025</span></div><div><small>역할</small><span>논문 공저 (4명 중 3저자)</span></div><div><small>스택</small><span>Llama 2 · LoRA · Ray Serve · PyTorch</span></div><div><small>링크</small><span><a href="https://github.com/2Ju1/progressive-serve-ksc-2025" style="text-decoration:underline;text-underline-offset:4px">GitHub ↗</a></span></div></section><section style="display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:24px"><article class="prose" style="flex:999 1 600px"><h2>왜 했나</h2>
 <p>서버리스 LLM은 요청이 없을 때 GPU 비용을 아낄 수 있지만, 새 인스턴스가 원격 저장소에서 가중치를 받아 올리는 동안 첫 응답이 크게 늦어진다.</p>
 <h2>어떻게</h2>
@@ -36,10 +36,12 @@
 </tr>
 </tbody>
 </table>
-<p><strong>온라인 복원</strong>
-1. 그룹 A + A adapter를 올리고 빠진 자리는 <strong>PassLayer</strong>로 채워 바로 응답 시작
-2. 그룹 B를 백그라운드로 올려 PassLayer를 교체하고 AB adapter로 전환
-3. 그룹 C까지 채운 뒤 adapter를 끄면 원본 모델</p>
+<p><strong>온라인 복원</strong></p>
+<ol>
+<li>그룹 A + A adapter를 올리고 빠진 자리는 <strong>PassLayer</strong>로 채워 바로 응답 시작</li>
+<li>그룹 B를 백그라운드로 올려 PassLayer를 교체하고 AB adapter로 전환</li>
+<li>그룹 C까지 채운 뒤 adapter를 끄면 원본 모델</li>
+</ol>
 <h2>결과</h2>
 <p>환경: RTX 5090, Llama 2 7B (FP16), NFSv4 over 16 Gbps, TriviaQA zero-shot greedy</p>
 <table>
@@ -98,5 +100,5 @@ Nadam Park, Nakyeong Lee, Juwon Lee, Jaehyeong Sim. KSC 2025 (KIISE), pp. 1668�
 <li>확장 연구는 심사 중이라 비공개</li>
 </ul>
 </div></article></section>
-<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+<footer id="about"><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
 </div></div><script src="/assets/app.js" defer></script></body></html>
