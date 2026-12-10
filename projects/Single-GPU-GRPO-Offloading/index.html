@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Single-GPU GRPO Offloading — Lee Juwon</title><meta name="description" content="GRPO의 단계별 실행 구조를 이용해 GPU 메모리를 넘는 모델을 GPU 한 장으로 full-parameter 학습한다.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#cv">CV</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a><a href="/#about">About</a></nav></header>
+<section class="art-h"><a class="crumb" href="/projects/">← PROJECTS / VERL-PHASE-OFFLOAD</a><h1>Single-GPU GRPO Offloading</h1><p>GRPO는 Rollout → Actor log-prob → Reference log-prob → Actor forward → backward → Update를 순서대로 실행한다. 지금 안 쓰는 상태를 GPU에서 빼면 한 장으로도 학습할 수 있을까?</p></section><section class="metabar"><div><small>상태</small><span><span style="align-self:flex-start;padding:3px 10px;border-radius:99px;background:#a089a1;color:#2e2228;font-size:13px;font-weight:500">완료</span></span></div><div><small>기간</small><span>2026</span></div><div><small>역할</small><span>개인 연구</span></div><div><small>스택</small><span>verl · PyTorch · GRPO · CUDA</span></div><div><small>링크</small><span><a href="https://github.com/2Ju1/verl-phase-aware-offloading" style="text-decoration:underline;text-underline-offset:4px">GitHub ↗</a></span></div></section><section style="display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:24px"><article class="prose" style="flex:999 1 600px"><h2>내가 한 것</h2>
+<p><a href="https://github.com/verl-project/verl">verl</a> 포크(<code>single-gpu-phase-offloading</code> 브랜치, 68 files · +8,172)에 세 단계를 추가했다.
+1. <strong>Phase-aware residency</strong>: Actor/Reference 파라미터를 쓰는 단계에서만 GPU에 둔다
+2. <strong>CPU AdamW</strong>: FP32 master 파라미터와 Adam 상태를 CPU에 둔다
+3. <strong>Bounded gradient streaming</strong>: backward hook이 준비된 gradient를 16 MiB bucket으로 묶어 pinned CPU 버퍼로 비동기 복사하고, GPU gradient를 일찍 해제한다. CPU Adam 업데이트는 파라미터 H2D 복사와 겹친다</p>
+<h2>막혔던 것</h2>
+<ul>
+<li>문제: CPU AdamW로 Update 메모리 피크(8.41 → 2.37 GiB)는 없앴지만 Update 시간이 0.13초 → 3.57초로 늘었다</li>
+<li>원인: 직렬 CPU 업데이트가 backward 이후에 몰린다</li>
+<li>해결: gradient streaming과 Adam–H2D overlap으로 업데이트를 backward 동안 pipeline화했다</li>
+</ul>
+<h2>결과</h2>
+<p>환경: Qwen2.5-0.5B-Instruct, FP32 full-parameter, GSM8K, TITAN Xp (가용 11.90 GiB), 3회 반복
+- Phase offload: Actor-backward 피크 <strong>10.24 → 4.72 GiB</strong>
+- Streaming 추가: backward 피크 4.72 → <strong>3.40 GiB (−27.9%)</strong>, step 9.81 → <strong>8.63초 (−12.1%)</strong>
+- Qwen2.5-1.5B: All-GPU와 streaming 없는 CPU Adam은 OOM이었고, 전체 방식은 피크 8.44 GiB로 완주했다</p>
+<div class="callout success">
+<div class="ct">배운 것</div>
+<ul>
+<li>최적화는 병목을 없애기보다 <strong>옮긴다</strong>. backward는 hook·packing·D2H 때문에 약 80ms 느려졌지만, pipeline화한 Update가 그보다 더 많이 줄였다.</li>
+<li>메모리는 단계별(phase-local) 피크로 따로 측정하고, 성능은 telemetry를 끈 run으로 따로 재야 한다.</li>
+</ul>
+</div>
+<div class="callout question">
+<div class="ct">남은 질문</div>
+<ul>
+<li>멀티 GPU에서 가중치 동기화 비용까지 들어가면 이득이 어떻게 바뀔까?</li>
+</ul>
+</div></article></section>
+<footer id="about"><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>

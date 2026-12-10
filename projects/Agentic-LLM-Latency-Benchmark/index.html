@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic LLM Latency Benchmark — Lee Juwon</title><meta name="description" content="에이전트 대화가 쌓일 때 context 길이, prefix cache, TTFT, decode 지연이 어떻게 변하는지 재현하는 벤치마크 도구.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#cv">CV</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a><a href="/#about">About</a></nav></header>
+<section class="art-h"><a class="crumb" href="/projects/">← PROJECTS / AGENTIC-LATENCY</a><h1>Agentic LLM Latency Benchmark</h1><p>에이전트 workload에서 tool 결과와 대화 이력이 누적될 때 context length · prefix cache · TTFT · decode latency가 어떻게 달라지는지 재현한다.</p></section><section class="metabar"><div><small>상태</small><span><span style="align-self:flex-start;padding:3px 10px;border-radius:99px;background:#a089a1;color:#2e2228;font-size:13px;font-weight:500">완료</span></span></div><div><small>기간</small><span>2026</span></div><div><small>역할</small><span>개인 프로젝트</span></div><div><small>스택</small><span>LLM-D · vLLM · Prometheus · Python</span></div><div><small>링크</small><span><a href="https://github.com/2Ju1/agentic-llm-latency-benchmark" style="text-decoration:underline;text-underline-offset:4px">GitHub ↗</a></span></div></section><section style="display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:24px"><article class="prose" style="flex:999 1 600px"><h2>왜 했나</h2>
+<p>에이전트는 step마다 이전 대화와 tool 출력을 다시 보낸다. 지연이 어디서 늘어나는지(prefill인지, decode인지, tool인지) 분리해서 보고 싶었다.</p>
+<h2>내가 한 것</h2>
+<ul>
+<li>실험 조건을 <strong>YAML spec</strong>으로 정의 → <code>plan</code> / <code>run</code> / <code>summarize</code> CLI로 분리</li>
+<li>OpenAI-compatible endpoint의 client TTFT와 vLLM Prometheus의 prefill/decode/cache counter를 함께 기록</li>
+<li>한 번에 독립 변수 하나만 변경, warmup과 측정 요청 분리, raw data와 summary를 함께 보존</li>
+<li>GPU·네트워크 없이 도는 unit test + GitHub Actions CI</li>
+</ul>
+<h2>막혔던 것</h2>
+<ul>
+<li>문제: counter가 reset되면 delta가 음수로 나옴</li>
+<li>해결: reset을 감지해 음수 delta로 보고하지 않도록 처리</li>
+</ul>
+<h2>결과</h2>
+<p>환경: LLM-D + vLLM, Qwen2.5-1.5B-Instruct, RTX 3090 ×2, temperature 0, concurrency 1</p>
+<table>
+<thead>
+<tr>
+<th>질문</th>
+<th>관찰</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>context가 길어지면 TTFT가 늘어나는가</td>
+<td>prompt 90 → 24,717 tokens에서 TTFT 0.084 → 0.458초</td>
+</tr>
+<tr>
+<td>stable prefix가 cache reuse를 만드는가</td>
+<td>stable 0.204초 vs 앞부분 변형 0.883초</td>
+</tr>
+<tr>
+<td>output 길이는 어디에 영향을 주나</td>
+<td>TTFT는 비슷, total LLM latency만 증가</td>
+</tr>
+<tr>
+<td>tool 지연과 LLM 지연을 분리할 수 있나</td>
+<td>tool delay 0→5초에서 LLM latency 유지, E2E에만 합산</td>
+</tr>
+</tbody>
+</table>
+<div class="callout success">
+<div class="ct">배운 것</div>
+<ul>
+<li>cache hit rate가 높아도 긴 context 비용이 다 사라지지는 않는다. prefix cache는 prompt KV 재계산을 줄이지만, 첫 토큰이 긴 cached KV를 attend하는 비용은 남는다.</li>
+<li>평가 결과를 믿으려면 비교 조건과 원본 데이터까지 다시 확인할 수 있어야 한다.</li>
+</ul>
+</div>
+<div class="callout question">
+<div class="ct">남은 질문</div>
+<ul>
+<li>synthetic workload가 아닌 실제 agent trace 분포에서도 같은 경향이 나올까?</li>
+<li>concurrency를 올리면 prefix cache 이득은 어떻게 바뀔까?</li>
+</ul>
+</div></article></section>
+<footer id="about"><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>
