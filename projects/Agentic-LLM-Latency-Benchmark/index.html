@@ -5,7 +5,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
-<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a></nav></header>
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#cv">CV</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a><a href="/#about">About</a></nav></header>
 <section class="art-h"><a class="crumb" href="/projects/">← PROJECTS / AGENTIC-LATENCY</a><h1>Agentic LLM Latency Benchmark</h1><p>에이전트 workload에서 tool 결과와 대화 이력이 누적될 때 context length , prefix cache, TTFT, decode latency가 어떻게 달라지는지 재현한다.</p></section><section class="metabar"><div><small>상태</small><span><span style="align-self:flex-start;padding:3px 10px;border-radius:99px;background:#a089a1;color:#2e2228;font-size:13px;font-weight:500">완료</span></span></div><div><small>기간</small><span>2026</span></div><div><small>역할</small><span>개인 프로젝트</span></div><div><small>스택</small><span>LLM-D · vLLM · Prometheus · Python</span></div><div><small>링크</small><span><a href="https://github.com/2Ju1/agentic-llm-latency-benchmark" style="text-decoration:underline;text-underline-offset:4px">GitHub ↗</a></span></div></section><section style="display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:24px"><article class="prose" style="flex:999 1 600px"><h2>왜 했나</h2>
 <p>에이전트는 step마다 이전 대화와 tool 출력을 다시 보낸다. 지연이 어디서 늘어나는지(prefill인지, decode인지, tool인지) 분리해서 보고 싶었다.</p>
 <h2>내가 한 것</h2>
@@ -61,6 +61,7 @@
 <li>synthetic workload가 아닌 실제 agent trace 분포에서도 같은 경향이 나올까?</li>
 <li>concurrency를 올리면 prefix cache 이득은 어떻게 바뀔까?</li>
 </ul>
-</div></article></section>
-<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div>
+<div class="pdf"><object data="/assets/2026_%EB%B4%84%ED%95%99%EA%B8%B0_%EC%B5%9C%EC%A2%85%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C_%EC%9D%B4%EC%A3%BC%EC%9B%90.pdf#view=FitH" type="application/pdf" aria-label="2026_봄학기_최종발표자료_이주원.pdf"><p>이 브라우저에서는 PDF를 바로 볼 수 없어요.</p></object><a class="pdf-open" href="/assets/2026_%EB%B4%84%ED%95%99%EA%B8%B0_%EC%B5%9C%EC%A2%85%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C_%EC%9D%B4%EC%A3%BC%EC%9B%90.pdf">PDF 열기 · 2026_봄학기_최종발표자료_이주원.pdf ↗</a></div></article></section>
+<footer id="about"><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
 </div></div><script src="/assets/app.js" defer></script></body></html>
