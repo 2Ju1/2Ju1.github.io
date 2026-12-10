@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProgressiveServe — Lee Juwon</title><meta name="description" content="가지치기한 모델로 먼저 응답하고 나머지 레이어를 백그라운드에서 복원해 서버리스 LLM cold-start를 줄인다. KSC 2025.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/" aria-current=page>Projects</a><a href="/notes/">Notes</a><a href="/growth/">Growth</a></nav></header>
+<section class="art-h"><a class="crumb" href="/projects/">← PROJECTS / PROGRESSIVESERVE-KSC25</a><h1>ProgressiveServe</h1><p>모델 전체를 다 올릴 때까지 기다리지 않고, 가지치기한 작은 모델로 먼저 응답한 뒤 빠진 레이어를 백그라운드에서 채워 원래 모델로 돌아간다.</p></section><section class="metabar"><div><small>상태</small><span><span style="align-self:flex-start;padding:3px 10px;border-radius:99px;background:#a089a1;color:#2e2228;font-size:13px;font-weight:500">완료</span></span></div><div><small>기간</small><span>2025</span></div><div><small>역할</small><span>논문 공저 (4명 중 3저자)</span></div><div><small>스택</small><span>Llama 2 · LoRA · Ray Serve · PyTorch</span></div><div><small>링크</small><span><a href="https://github.com/2Ju1/progressive-serve-ksc-2025" style="text-decoration:underline;text-underline-offset:4px">GitHub ↗</a></span></div></section><section style="display:flex;flex-wrap:wrap;gap:48px 72px;margin-top:24px"><article class="prose" style="flex:999 1 600px"><h2>왜 했나</h2>
+<p>서버리스 LLM은 요청이 없을 때 GPU 비용을 아낄 수 있지만, 새 인스턴스가 원격 저장소에서 가중치를 받아 올리는 동안 첫 응답이 크게 늦어진다.</p>
+<h2>어떻게</h2>
+<p><strong>오프라인 준비</strong>: Llama 2 7B 32개 레이어의 입출력 cosine similarity를 계산해 연속 레이어 21–28을 가지치기 대상으로 고른다.</p>
+<table>
+<thead>
+<tr>
+<th>그룹</th>
+<th>레이어</th>
+<th>보정</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1–20, 29–32</td>
+<td>A LoRA adapter</td>
+</tr>
+<tr>
+<td>B</td>
+<td>21–24</td>
+<td>AB LoRA adapter</td>
+</tr>
+<tr>
+<td>C</td>
+<td>25–28</td>
+<td>(adapter 해제, 원본 구조)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>온라인 복원</strong>
+1. 그룹 A + A adapter를 올리고 빠진 자리는 <strong>PassLayer</strong>로 채워 바로 응답 시작
+2. 그룹 B를 백그라운드로 올려 PassLayer를 교체하고 AB adapter로 전환
+3. 그룹 C까지 채운 뒤 adapter를 끄면 원본 모델</p>
+<h2>결과</h2>
+<p>환경: RTX 5090, Llama 2 7B (FP16), NFSv4 over 16 Gbps, TriviaQA zero-shot greedy</p>
+<table>
+<thead>
+<tr>
+<th>시스템</th>
+<th style="text-align: right;">단계</th>
+<th style="text-align: right;">EM (%)</th>
+<th style="text-align: right;">F1 (%)</th>
+<th style="text-align: right;">TTFT (s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ServerlessLLM</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">55.67</td>
+<td style="text-align: right;">66.11</td>
+<td style="text-align: right;">114</td>
+</tr>
+<tr>
+<td>ProgressiveServe</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">48.22</td>
+<td style="text-align: right;">54.26</td>
+<td style="text-align: right;"><strong>90</strong></td>
+</tr>
+<tr>
+<td>ProgressiveServe</td>
+<td style="text-align: right;">3 (복원 완료)</td>
+<td style="text-align: right;">55.67</td>
+<td style="text-align: right;">66.11</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>첫 토큰 시간 114초 → 90초 (<strong>−21.1%</strong>), 복원 후 baseline과 같은 품질</li>
+<li>전체 3단계 복원은 128초. 추가 작업은 첫 응답 이후에 일어난다</li>
+</ul>
+<h2>논문</h2>
+<p><em>ProgressiveServe: Progressive Model Loading and Recovery for Mitigating Cold Start in Serverless LLM Serving</em>
+Nadam Park, Nakyeong Lee, Juwon Lee, Jaehyeong Sim. KSC 2025 (KIISE), pp. 1668–1670.
+→ <a href="https://github.com/2Ju1/progressive-serve-ksc-2025">논문 PDF와 결과표</a></p>
+<div class="callout success">
+<div class="ct">배운 것</div>
+<ul>
+<li>빠른 응답과 좋은 응답은 따로 봐야 한다. 1단계는 빠르지만 EM이 7%p 낮다.</li>
+<li>TTFT를 어디부터 어디까지 재는지(actor 생성 → 첫 토큰, 캐시 비운 상태)를 먼저 정해야 비교가 공정하다.</li>
+</ul>
+</div>
+<div class="callout question">
+<div class="ct">남은 질문</div>
+<ul>
+<li>레이어가 늘수록 품질이 항상 좋아질까? (2단계 F1은 62.02로 아직 baseline보다 낮다)</li>
+<li>확장 연구는 심사 중이라 비공개</li>
+</ul>
+</div></article></section>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>
