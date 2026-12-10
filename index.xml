@@ -10,13 +10,13 @@
     <link>https://2ju1.github.io/growth</link>
     <guid>https://2ju1.github.io/growth</guid>
     <description><![CDATA[ 개념별 숙련도. 단계: 봤음 → 써봤음 → 설명 가능 → 가르칠 수 있음. 개념수준증거갱신Speculative Decoding●●●○ 설명 가능02026-12-10CUDA Graphs●●○○ 써봤음02026-12-10. ]]></description>
-    <pubDate>Thu, 10 Dec 2026 14:00:33 GMT</pubDate>
+    <pubDate>Thu, 10 Dec 2026 14:04:38 GMT</pubDate>
   </item><item>
     <title>주원의 연구 노트</title>
     <link>https://2ju1.github.io/</link>
     <guid>https://2ju1.github.io/</guid>
-    <description><![CDATA[ LLM 시스템, 그중에서도 RL post-training과 효율적인 inference serving을 공부하고 만드는 기록입니다. 프로젝트 진행 중서버리스 LLM cold-start 최적화vLLM 기반 서빙 시스템 연구. ]]></description>
-    <pubDate>Thu, 10 Dec 2026 14:00:33 GMT</pubDate>
+    <description><![CDATA[ LLM 시스템, 그중에서도 RL post-training과 효율적인 inference serving을 공부하고 만드는 기록입니다. 프로젝트 진행 중세부 비공개서버리스 LLM cold-start 최적화vLLM 기반 서빙 시스템 연구. ]]></description>
+    <pubDate>Thu, 10 Dec 2026 14:04:38 GMT</pubDate>
   </item><item>
     <title>CUDA Graphs</title>
     <link>https://2ju1.github.io/concepts/CUDA-Graphs</link>
