@@ -38,6 +38,7 @@
       return x.href ? '<a href="' + esc(x.href) + '">' + dot + esc(x.label) + '</a>' : '<span>' + dot + esc(x.label) + '</span>';
     }).join('') + '</div>';
     if (reads.length) h += '<h4>읽을 것</h4>' + reads.map(function (x) { return '<div class="rm-rd"><b>' + link(x) + '</b> <span>' + esc((D.kindname[x.kind] || '') + (x.note ? ' · ' + x.note : '')) + '</span></div>'; }).join('');
+    if (w.parts && w.parts.length) h += '<h4>다루는 부품</h4><div class="rm-chips">' + w.parts.map(function (p) { return '<button data-part="' + esc(p) + '">' + esc(D.names[p] || p) + '</button>'; }).join('') + '</div>';
     var ts = threadsOf(n);
     if (ts.length) h += '<h4>지나가는 스레드</h4>' + tchips(ts);
     if (w.href) h += '<a class="rm-open" href="' + esc(w.href) + '">주차 노트 열기 →</a>';
@@ -93,9 +94,42 @@
   grid.addEventListener('pointerover', function (ev) { var c = ev.target.closest('[data-w]'); var k = c ? +c.dataset.w : 0; if (k !== hov) { hov = k; paint(); } });
   grid.addEventListener('pointerleave', function () { hov = 0; paint(); });
 
+  // 컴퓨터 구조 보드
+  var board = document.querySelector('.rb'), rd = document.getElementById('rb-rd'), bsel = null;
+  function weeksOfPart(p) { var r = []; for (var k in D.weeks) if (D.weeks[k].parts.indexOf(p) >= 0) r.push(D.weeks[k]); return r.sort(function (a, b) { return a.n - b.n; }); }
+  function paintBoard() {
+    if (!board) return;
+    var ws = bsel && bsel.k === 'w' ? (wk(bsel.v) || { parts: [] }).parts : null, ps = bsel && bsel.k === 'p' ? bsel.v : null;
+    board.querySelectorAll('.rb-c').forEach(function (g) {
+      var p = g.dataset.p;
+      g.classList.toggle('dim', !!ws && ws.indexOf(p) < 0);
+      g.classList.toggle('pick', (!!ws && ws.indexOf(p) >= 0) || ps === p);
+    });
+    board.querySelectorAll('.rb-w').forEach(function (b) {
+      var n = +b.dataset.bw;
+      b.classList.toggle('sel', (bsel && bsel.k === 'w' && bsel.v === n) || (!!ps && wk(n).parts.indexOf(ps) >= 0));
+    });
+    if (bsel && bsel.k === 'w') { var w = wk(bsel.v); rd.textContent = w.n + '주 ' + w.short + ' → ' + w.parts.map(function (p) { return D.names[p] || p; }).join(', ') + ' · ' + pct(w.p); }
+    else if (ps) { rd.textContent = (D.names[ps] || ps) + ' ← ' + weeksOfPart(ps).map(function (w) { return w.n + '주 ' + w.short + (w.p >= 0.999 ? ' ✓' : ''); }).join(', '); }
+  }
+  if (board) board.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-bw]'), g = ev.target.closest('[data-p]');
+    if (b) { var n = +b.dataset.bw; bsel = bsel && bsel.k === 'w' && bsel.v === n ? null : { k: 'w', v: n }; if (bsel) { sel = { k: 'w', id: n }; show(); toWeek(n); } }
+    else if (g) { var p = g.dataset.p; bsel = bsel && bsel.k === 'p' && bsel.v === p ? null : { k: 'p', v: p }; }
+    else return;
+    paintBoard();
+  });
+  document.addEventListener('click', function (ev) {
+    var c = ev.target.closest('.rm-panel [data-part]');
+    if (!c) return;
+    bsel = { k: 'p', v: c.dataset.part }; paintBoard();
+    board.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+  });
+
   var first = D.cur;
   if (!first) { for (var k in D.weeks) { if (D.weeks[k].p < 1) { first = +k; break; } } }
   sel = { k: 'w', id: first || 1 };
   show();
+  paintBoard();
   toWeek(sel.id);
 })();
