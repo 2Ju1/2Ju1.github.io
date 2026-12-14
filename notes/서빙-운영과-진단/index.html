@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서빙 운영과 진단 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>서빙 운영과 진단</h1></section><article class="prose"><p>성능 최적화만큼 운영이 연구 주제가 됐다. 추론 이상 진단, 기동 시간, 적은 GPU에서의 병렬화 재검토 같은 문제다.</p>
+<h2>대표 논문</h2>
+<ul>
+<li><strong>StriaTrace</strong> · OSDI 2026 — roofline 모델 기반 온라인 추론 이상 진단</li>
+<li><strong>vLLM cold start 분석</strong> · MLSys 2026 — autoscaling을 막는 vLLM 기동 지연 분석</li>
+<li><strong>Revisiting Pipeline Parallelism for LLM Serving</strong> · OSDI 2026 — 단일 노드 멀티 GPU 서빙에서 PP 재검토</li>
+</ul>
+<h2>내 GPU로 해볼 것</h2>
+<p>vLLM 기동 과정을 strace와 Nsight로 쪼개 시간을 분해하기. 3주와 16주 실습이 그대로 연구 도구가 된다</p>
+<h2>읽은 것</h2>
+<ul>
+<li>읽은 논문 노트를 위키링크로 추가</li>
+</ul></article>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>

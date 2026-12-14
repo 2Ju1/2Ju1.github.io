@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL post-training 시스템 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>RL post-training 시스템</h1></section><article class="prose"><p>rollout이 학습 step의 대부분을 차지하면서 비동기 rollout, staleness 제어, speculative rollout이 핵심 주제가 됐다. OSDI 2026에는 RL 학습 시스템 세션이 따로 생겼다.</p>
+<h2>대표 논문</h2>
+<ul>
+<li><strong>RLinf · Seer · RollArt 등</strong> · OSDI 2026 — RL Training at Scale 세션</li>
+<li><strong>StaleFlow</strong> · arXiv 2026.01 — 비동기 RL의 staleness와 skew를 함께 다루는 rollout 조율</li>
+<li><strong>NeMo RL speculative decoding</strong> · arXiv 2026.04 — 8B 동기 RL에서 rollout 처리량 1.8배</li>
+</ul>
+<h2>내 GPU로 해볼 것</h2>
+<p>작은 모델 GRPO에서 rollout 비중과 long-tail 길이를 측정하고, rollout 가속이 end-to-end 가속으로 얼마나 이어지는지 재 보기. RL post-training 병목 분석 연구와 바로 이어진다</p>
+<h2>읽은 것</h2>
+<ul>
+<li>읽은 논문 노트를 위키링크로 추가</li>
+</ul></article>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>

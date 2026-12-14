@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoE와 Expert parallelism — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>MoE와 Expert parallelism</h1></section><article class="prose"><p>MoE가 대형 모델의 기본 구조가 되면서 all-to-all 통신과 expert 부하 불균형이 학습과 서빙 모두의 병목이 됐다.</p>
+<h2>대표 논문</h2>
+<ul>
+<li><strong>Expert Mixture 세션</strong> · OSDI 2026 — CPU–GPU 하이브리드 로컬 MoE 추론 포함</li>
+<li><strong>UltraEP</strong> · arXiv 2026.06 — 대규모 EP의 부하 불균형과 all-to-all 병목</li>
+<li><strong>Dispatch 오버헤드 분석</strong> · arXiv 2026.05 — all-to-all dispatch가 EP의 주 병목이라는 분석</li>
+</ul>
+<h2>내 GPU로 해볼 것</h2>
+<p>작은 MoE 모델을 CPU–GPU 하이브리드로 돌리며 expert 로딩과 all-to-all 비용 측정하기. 큰 클러스터 없이도 접근할 수 있는 각도</p>
+<h2>읽은 것</h2>
+<ul>
+<li>읽은 논문 노트를 위키링크로 추가</li>
+</ul></article>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>

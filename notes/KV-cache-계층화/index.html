@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV cache 계층화 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>KV cache 계층화</h1></section><article class="prose"><p>긴 컨텍스트와 멀티턴 때문에 KV cache가 GPU 메모리를 넘어 CPU·SSD·원격 메모리로 계층화되고 있다. 이제 질문은 어디에 둘지, 언제 미리 가져올지, 얼마나 압축할지다.</p>
+<h2>대표 논문</h2>
+<ul>
+<li><strong>Strata</strong> · OSDI 2026 — 계층형 context caching, SGLang에 들어가 프로덕션 배포</li>
+<li><strong>ECHO</strong> · OSDI 2026 — sparse attention 모델용 무손실 prefetch KV offloading</li>
+<li><strong>FlexiCache</strong> · MLSys 2026 — vLLM 위에서 긴 컨텍스트 KV 메모리 절감</li>
+<li><strong>LMCache SSD offloading 특성 분석</strong> · arXiv 2026.10 — SSD offload의 예측 가능성과 지연 trade-off</li>
+</ul>
+<h2>내 GPU로 해볼 것</h2>
+<p>LMCache로 CPU·SSD offload를 켜고, 내 PCIe 대역폭에서 TTFT가 어떻게 바뀌는지 측정해 8·17주 실측과 맞춰 보기</p>
+<h2>읽은 것</h2>
+<ul>
+<li>읽은 논문 노트를 위키링크로 추가</li>
+</ul></article>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>

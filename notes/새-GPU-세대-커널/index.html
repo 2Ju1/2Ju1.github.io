@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새 GPU 세대 커널 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+</head><body><div class="wrap"><div class="sheet">
+<header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>새 GPU 세대 커널</h1></section><article class="prose"><p>Blackwell에서 tensor core는 커졌는데 shared memory와 지수 연산 유닛은 그만큼 늘지 않았다. 그래서 warp specialization과 비동기 파이프라인으로 비matmul 병목을 숨기는 설계가 중심이 됐다.</p>
+<h2>대표 논문</h2>
+<ul>
+<li><strong>FlashAttention-4</strong> · MLSys 2026 — Blackwell용 알고리즘·커널 공동 설계, CuTe-DSL로 구현</li>
+<li><strong>GPU Compilers and Kernels 세션</strong> · OSDI 2026 — warp specialization, MPK 메가커널, GraCE(CUDA Graphs)</li>
+</ul>
+<h2>내 GPU로 해볼 것</h2>
+<p>내 GPU에서 Triton·CuTe-DSL 커널을 roofline 위에 찍어 보고, CUDA Graphs가 launch 오버헤드를 얼마나 줄이는지 측정하기</p>
+<h2>읽은 것</h2>
+<ul>
+<li>읽은 논문 노트를 위키링크로 추가</li>
+</ul></article>
+<footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
+</div></div><script src="/assets/app.js" defer></script></body></html>
