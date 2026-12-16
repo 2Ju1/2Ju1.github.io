@@ -6,15 +6,32 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU-GPU end-to-end 프로파일링</h1><p>4개월 차 · Performance Engineering</p></section><article class="prose"><h2>실습</h2>
-<p>ProgressiveServe와 최신 vLLM·SGLang 기능 하나(예: KV offload)를 같은 방식으로 프로파일링해 비교하고 연구 질문 후보 3개 뽑기</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU-GPU end-to-end 프로파일링</h1><p>LLM 서빙 요청 하나의 지연 시간은 정확히 어디로 사라질까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: PyTorch Profiler 문서 (record_function, trace 내보내기)</li>
+<li>범위: Nsight Systems User Guide: NVTX, Python 백트레이스</li>
+<li>범위: vLLM 문서: 프로파일링 가이드</li>
+<li>범위: Brendan Gregg, Systems Performance 2판 5장 Applications</li>
+<li>핵심 개념: 요청 수명 주기, CPU 측 오버헤드와 GPU 실행, NVTX 구간 표시, 스케줄링과 배칭, 유휴 구간 분석</li>
+<li>분량: 읽기 3시간 · 실습 8시간</li>
+</ul>
+<h2>실습</h2>
+<p>실제 서빙 시스템의 요청 하나를 처음부터 끝까지 추적한다. 지금까지 배운 시스템 콜, 메모리, 커널, 전송이 한 타임라인 위에 동시에 나타난다.</p>
+<ol>
+<li>구현: vLLM(또는 ProgressiveServe) 요청 경로에 NVTX 구간을 넣고 nsys로 기록한다</li>
+<li>관찰: 토큰화·스케줄링·커널 실행·후처리 구간별 시간을 표로 만든다</li>
+<li>분석: GPU 유휴 구간이 CPU 쪽 어떤 작업 때문인지 연결한다</li>
+<li>디버깅: 배치 크기를 바꿔 처리량은 오르는데 지연이 튀는 지점을 찾아 원인을 밝힌다</li>
+<li>개선: 최신 기능 하나(예: KV offload, CUDA Graph 모드)를 켜고 같은 분석을 반복해 비교한 뒤 연구 질문 후보 3개를 적는다</li>
+</ol>
+<p><strong>얻는 능력</strong> 복잡한 시스템의 지연을 구간별로 분해하고 연구 질문으로 바꾸는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 요청 하나의 수명 주기를 그림으로 설명할 수 있다</li>
+<li>☐ 구간별 시간 표와 nsys 타임라인을 제시할 수 있다</li>
+<li>☐ GPU 유휴 구간의 CPU 쪽 원인을 짚을 수 있다</li>
+<li>☐ 처리량과 지연의 trade-off 지점을 찾을 수 있다</li>
+<li>☐ 연구 질문 후보 3개를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>

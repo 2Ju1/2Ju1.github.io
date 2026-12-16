@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>Nsight Compute·Roofline 분석</h1><p>4개월 차 · Performance Engineering</p></section><article class="prose"><h2>실습</h2>
-<p>커널별 roofline 위치를 측정하고 bound 판정</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>Nsight Compute·Roofline 분석</h1><p>이 커널은 왜 느릴까? 메모리 때문인가, 연산 때문인가, 아니면 기다리기 때문인가?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: Williams, Waterman, Patterson, Roofline (CACM 2009)</li>
+<li>범위: Nsight Compute Kernel Profiling Guide: Roofline, Memory Chart, Warp Stall Reasons</li>
+<li>범위: NERSC Roofline 문서 (측정 방법)</li>
+<li>핵심 개념: roofline 모델, 산술 강도와 피크 성능, 메모리·연산 bound 판정, warp stall 원인, 지연 은닉</li>
+<li>분량: 읽기 3시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>내 GPU의 roofline을 직접 그리고, 지금까지 짠 커널을 전부 그 위에 찍는다. 3개월 동안의 실험이 한 장의 그림으로 정리된다.</p>
+<ol>
+<li>구현: 피크 대역폭과 피크 FLOPS를 재는 마이크로벤치마크로 내 GPU의 roofline을 그린다</li>
+<li>관찰: 10주 전치, 12주 행렬곱 각 단계를 Nsight Compute로 프로파일링해 roofline 위에 찍는다</li>
+<li>분석: 지붕 아래에 멀리 떨어진 커널 하나를 골라 warp stall 원인을 읽는다</li>
+<li>디버깅: stall 원인과 코드 줄을 연결해(소스 뷰) 원인을 하나로 좁힌다</li>
+<li>개선: 원인을 고친 뒤 커널이 roofline 위에서 어디로 움직이는지 보인다</li>
+</ol>
+<p><strong>얻는 능력</strong> 커널 성능을 하나의 모델 위에서 진단하고 개선 방향을 정하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ roofline 그래프의 두 지붕이 무엇을 뜻하는지 설명할 수 있다</li>
+<li>☐ 내 GPU의 roofline과 측정한 커널 점들을 제시할 수 있다</li>
+<li>☐ warp stall 원인을 코드 줄과 연결할 수 있다</li>
+<li>☐ 개선 전후 위치 이동을 보일 수 있다</li>
+<li>☐ 진단 과정을 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -23,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>Roofline — 다시 읽고 재현: 내 GPU의 roofline을 직접 그리고 지금까지 짠 커널을 그 위에 찍어 보기</li>
+<li>Roofline — 다시 읽고 재현: 내 GPU의 roofline을 직접 그리고 지금까지 짠 커널을 그 위에 찍기</li>
 <li><a class="wl" href="/notes/서빙-운영과-진단/">서빙 운영과 진단</a> — 이번 주 최신 논문 후보</li>
 </ul>
 <h2>메모</h2></article>

@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>연구 질문 확정</h1><p>6개월 차 · Systems Research</p></section><article class="prose"><h2>실습</h2>
-<p>최신 흐름 노트와 16주 후보를 겹쳐 보고, 내 GPU로 재현 가능한 질문 하나를 골라 가설 정리</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>연구 질문 확정</h1><p>내 GPU로 답할 수 있는 가장 좋은 질문은 무엇일까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: S. Keshav, How to Read a Paper (CCR 2007)</li>
+<li>범위: Heilmeier Catechism (DARPA) 질문 목록</li>
+<li>범위: 로드맵 최신 흐름 노트 6개와 16주 연구 질문 후보</li>
+<li>핵심 개념: 좋은 시스템 연구 질문의 조건, 사전 추정(back-of-the-envelope), 예비 측정으로 질문 검증하기</li>
+<li>분량: 읽기 3시간 · 실습 7시간</li>
+</ul>
+<h2>실습</h2>
+<p>16주에 적은 후보와 최신 흐름을 겹쳐 보고, 하루짜리 예비 측정으로 '정말 문제인가'를 확인한 뒤 질문 하나를 고른다.</p>
+<ol>
+<li>구현: 후보 3개마다 Heilmeier 질문에 한 문단씩 답한다</li>
+<li>관찰: 후보마다 반나절 예비 측정을 해서 문제의 크기를 숫자로 확인한다</li>
+<li>분석: 지금까지 잰 대역폭·지연 숫자로 개선 가능 상한을 계산한다</li>
+<li>디버깅: 예비 측정이 질문을 반박하는지 스스로 점검한다</li>
+<li>개선: 질문 하나와 가설, 실험 계획을 한 쪽짜리 제안서로 정리한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 연구 질문을 숫자로 검증하고 범위를 정하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 후보 3개의 Heilmeier 답변을 제시할 수 있다</li>
+<li>☐ 예비 측정으로 문제 크기를 숫자로 보일 수 있다</li>
+<li>☐ 개선 상한을 사전 추정으로 계산할 수 있다</li>
+<li>☐ 한 쪽 제안서가 완성됐다</li>
+<li>☐ 제안서를 영어로 3분 안에 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>

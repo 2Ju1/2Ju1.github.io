@@ -1,20 +1,37 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>포인터·Stack/Heap·RAII·스마트 포인터 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<title>포인터·Stack/Heap·동적 메모리 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>포인터·Stack/Heap·RAII·스마트 포인터</h1><p>1개월 차 · Systems Programming</p></section><article class="prose"><h2>실습</h2>
-<p>AddressSanitizer로 메모리 누수와 오류를 찾아 고치기</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>포인터·Stack/Heap·동적 메모리</h1><p>malloc(1)을 부르면 OS에서 메모리를 얼마나, 언제 받아올까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CS:APP 3판 3장 3.8–3.10 · 9장 9.9, 9.11</li>
+<li>범위: OSTEP 14장 Memory API · 17장 Free-Space Management</li>
+<li>범위: CMU 15-213 강의: Dynamic Memory Allocation: Basic Concepts, Advanced Concepts</li>
+<li>범위: cppreference: RAII, std::unique_ptr</li>
+<li>핵심 개념: 스택과 힙의 수명, 할당기 설계(암묵적 리스트·분리 리스트), 단편화, brk와 mmap, 흔한 메모리 버그, RAII</li>
+<li>분량: 읽기 4시간 · 실습 7시간</li>
+</ul>
+<h2>실습</h2>
+<p>직접 만든 malloc으로 glibc malloc과 겨룬다. 할당기가 어떤 선택을 하는지 알면 메모리 사용량과 속도가 왜 그렇게 나오는지 보인다.</p>
+<ol>
+<li>구현: 암묵적 free list 기반 mm_malloc·mm_free를 만들고, 분리 free list 로 한 번 더 개선한다</li>
+<li>관찰: strace -e brk,mmap 으로 glibc가 언제 OS에 메모리를 요청하는지 본다 (작은 할당과 128KB 이상 할당 비교)</li>
+<li>분석: 같은 할당 패턴에서 내 할당기와 glibc의 처리량과 단편화(최대 힙 크기)를 비교한다</li>
+<li>디버깅: 일부러 버그를 심은 프로그램 다섯 개(use-after-free, 이중 해제, 경계 초과 등)를 AddressSanitizer로 잡는다</li>
+<li>개선: C++로 같은 코드를 RAII와 unique_ptr로 바꿔 버그 다섯 개 중 몇 개가 구조적으로 사라지는지 확인한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 메모리 사용량과 할당 성능을 할당기 설계로 설명하는 능력, 메모리 버그를 도구로 빠르게 좁히는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 힙 블록 하나의 헤더·페이로드·패딩 구조를 그림으로 설명할 수 있다</li>
+<li>☐ 내 할당기가 테스트 패턴을 통과하고, glibc 대비 처리량과 단편화를 숫자로 제시할 수 있다</li>
+<li>☐ brk와 mmap이 각각 언제 쓰이는지 strace 출력으로 보여 줄 수 있다</li>
+<li>☐ ASan 보고서를 읽고 버그 다섯 개의 원인 줄을 짚을 수 있다</li>
+<li>☐ 할당기 설계 선택 하나를 영어로 설명하고 꼬리 질문에 답할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

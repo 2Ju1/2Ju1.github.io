@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>스레드·Lock·Race condition</h1><p>1개월 차 · Systems Programming</p></section><article class="prose"><h2>실습</h2>
-<p>멀티스레드 프로그램을 작성하고 race를 재현해 디버깅</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>스레드·Lock·Race condition</h1><p>카운터 하나를 스레드 8개로 올리면 왜 1개보다 느려질 수 있을까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: OSTEP 26장 Concurrency Intro · 27장 Thread API · 28장 Locks · 29장 Locked Data Structures · 32장 Concurrency Bugs</li>
+<li>범위: CS:APP 3판 12장 12.3–12.7</li>
+<li>범위: CMU 15-213 강의: Synchronization: Basics, Advanced</li>
+<li>핵심 개념: 스레드와 공유 상태, 원자성, 락의 구현(test-and-set, CAS), 경합과 확장성, 거짓 공유, 데드락</li>
+<li>분량: 읽기 4시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>공유 카운터 하나를 여러 방법으로 올려 보며 '정확함'과 '빠름'이 왜 따로 노는지 측정한다. 캐시 줄이 여기서 처음 등장해 6주 차로 이어진다.</p>
+<ol>
+<li>구현: 락 없음 · mutex · atomic · 스레드별 카운터 합산, 네 버전을 만든다</li>
+<li>관찰: 스레드 1·2·4·8·16개에서 처리량 곡선을 그린다</li>
+<li>분석: 스레드별 카운터를 배열에 붙여 둘 때와 64바이트씩 띄울 때를 비교해 거짓 공유를 확인한다</li>
+<li>디버깅: 락 없는 버전의 틀린 결과를 ThreadSanitizer로 잡고, 데드락 예제를 gdb로 멈춰 스레드별 스택을 본다</li>
+<li>개선: atomic으로 스핀락을 직접 구현해 mutex와 경합 상황별로 비교한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 동시성 버그를 재현하고 도구로 좁히는 능력, 확장성 그래프를 하드웨어 원인으로 해석하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ race condition이 생기는 명령어 순서를 그림으로 설명할 수 있다</li>
+<li>☐ 네 버전의 처리량 곡선을 한 그래프에 그리고 차이를 설명할 수 있다</li>
+<li>☐ 거짓 공유를 패딩 하나로 없애고 성능 변화를 숫자로 보일 수 있다</li>
+<li>☐ TSan 보고서와 gdb 스레드 스택으로 버그 원인을 짚을 수 있다</li>
+<li>☐ 직접 만든 스핀락이 언제 mutex보다 나쁜지 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +38,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

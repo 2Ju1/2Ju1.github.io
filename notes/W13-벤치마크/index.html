@@ -6,15 +6,32 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>벤치마킹·Warm-up·정확한 시간 측정</h1><p>4개월 차 · Performance Engineering</p></section><article class="prose"><h2>실습</h2>
-<p>재현 가능한 벤치마크 작성, 기존 latency 벤치마크의 측정 설계를 다시 점검</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>벤치마킹·Warm-up·정확한 시간 측정</h1><p>내 실험 결과, 다시 돌려도 같은 숫자가 나올까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: Hoefler &amp; Belli, Scientific Benchmarking of Parallel Computing Systems (SC 2015)</li>
+<li>범위: MIT 6.172 (Fall 2018) 강의: Measurement and Timing</li>
+<li>범위: Brendan Gregg, Systems Performance 2판 12장 Benchmarking</li>
+<li>범위: PyTorch 문서: torch.utils.benchmark, CUDA 비동기 실행과 시간 측정</li>
+<li>핵심 개념: 측정 잡음의 원인(주파수, 캐시, 스케줄러), warm-up, 반복과 신뢰 구간, GPU 비동기와 동기화, 재현 가능한 실험 기록</li>
+<li>분량: 읽기 4시간 · 실습 5시간</li>
+</ul>
+<h2>실습</h2>
+<p>기존 벤치마크를 의심하는 연습을 한다. 같은 측정을 여러 조건에서 반복해 숫자가 얼마나 흔들리는지 보고, 흔들림을 줄이는 하네스를 만든다.</p>
+<ol>
+<li>구현: warm-up, 반복, 중앙값·신뢰 구간, 환경 기록(GPU 클럭, 드라이버, 커밋)을 남기는 작은 벤치마크 하네스를 만든다</li>
+<li>관찰: 같은 커널을 동기화 없이·있게, 첫 실행·반복 실행으로 재서 차이를 본다</li>
+<li>분석: 반복 횟수에 따라 신뢰 구간이 줄어드는 정도를 그래프로 그린다</li>
+<li>디버깅: Agentic LLM latency 벤치마크의 측정 설계를 Hoefler의 규칙으로 점검하고 문제 하나를 찾는다</li>
+<li>개선: 찾은 문제를 고쳐 다시 측정하고 결과가 얼마나 바뀌는지 보고한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 실험 숫자를 신뢰할 수 있는지 판단하고, 남이 믿을 수 있는 측정을 설계하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 측정 잡음의 원인 다섯 가지를 들 수 있다</li>
+<li>☐ 하네스가 신뢰 구간과 환경 정보를 함께 출력한다</li>
+<li>☐ GPU 시간 측정에서 동기화가 빠졌을 때의 오류를 숫자로 보일 수 있다</li>
+<li>☐ 기존 벤치마크의 설계 문제 하나를 찾아 고칠 수 있다</li>
+<li>☐ 측정 방법론을 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>프로젝트</h2>
 <ul>

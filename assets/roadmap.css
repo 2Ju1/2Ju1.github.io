@@ -154,3 +154,16 @@
 .rb-w.sel{outline:2px solid var(--plum);outline-offset:1px}
 .rb-rd{font-size:13px;color:var(--body);margin:10px 0 0;min-height:22px}
 @media (prefers-reduced-motion:reduce){.rb-c{transition:none}}
+
+/* 주차 패널: 질문 · 자료집 · 실습 */
+.rm-q{font-size:17px!important;line-height:1.5!important;color:var(--ink);border-left:3px solid #c9b3cf;padding:2px 0 2px 12px;margin:12px 0 4px!important}
+.rm-pdf{display:inline-flex;align-items:center;min-height:38px;padding:0 14px;border-radius:99px;background:var(--plum);color:#fff;font-size:14px;margin:2px 0 8px}
+.rm-soon{font-size:13px!important;color:var(--mute)}
+.rm-src{margin:4px 0 6px;padding-left:18px;font-size:14px;line-height:1.55}
+.rm-src li{margin:2px 0}
+.rm-small{font-size:13px!important;color:var(--mute);line-height:1.5!important}
+.rm-steps{margin:6px 0;padding-left:20px;font-size:14px;line-height:1.55}
+.rm-steps li{margin:5px 0}
+.rm-steps b{font-weight:500;margin-right:6px}
+.rm-gain{background:var(--surf);border-radius:6px;padding:9px 12px;font-size:14px;line-height:1.55;margin-top:8px}
+.rm-gain small{display:block;font:11px var(--mono);color:var(--mute);margin-bottom:2px}

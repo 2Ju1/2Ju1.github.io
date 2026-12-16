@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>캐시·지역성·메모리 계층</h1><p>2개월 차 · OS &amp; Architecture</p></section><article class="prose"><h2>실습</h2>
-<p>배열 접근 순서 비교와 CS:APP Cache Lab, 결과를 KV cache 접근 패턴에 대입</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>캐시·지역성·메모리 계층</h1><p>같은 행렬을 행 순서와 열 순서로 더하면 왜 10배 차이가 날까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CS:APP 3판 6장 6.2–6.6</li>
+<li>범위: Ulrich Drepper, What Every Programmer Should Know About Memory (2007) 3장 CPU Caches</li>
+<li>범위: CMU 15-213 강의: The Memory Hierarchy, Cache Memories</li>
+<li>핵심 개념: 지역성, 캐시 줄·집합·연관도, 적중과 실패의 종류, 쓰기 정책, 메모리 산(memory mountain), 블로킹</li>
+<li>분량: 읽기 4시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>내 서버의 메모리 산을 직접 그려서 L1·L2·L3·DRAM의 크기와 대역폭을 숫자로 알아낸다. 그 지도를 들고 행렬 전치를 최적화한다.</p>
+<ol>
+<li>구현: 배열 크기와 stride를 바꿔 가며 읽기 처리량을 재는 memory mountain 프로그램을 돌린다</li>
+<li>관찰: 그래프의 절벽 위치로 각 캐시 크기를 추정하고 lscpu 값과 비교한다</li>
+<li>분석: 행렬 전치를 기본형과 블로킹 버전으로 만들고 perf stat 캐시 미스 수로 차이를 설명한다</li>
+<li>디버깅: 블록 크기를 바꾸며 성능이 오히려 나빠지는 지점을 찾고 원인(충돌 미스 등)을 밝힌다</li>
+<li>개선: 결과를 KV cache 접근(토큰별 블록을 흩어 읽기)에 대입해 어떤 배치가 유리할지 한 문단으로 쓴다</li>
+</ol>
+<p><strong>얻는 능력</strong> 메모리 접근 패턴만 보고 성능을 예측하는 능력, 캐시 크기에 맞춘 데이터 배치를 설계하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 주소 하나가 태그·집합·오프셋으로 나뉘는 과정을 계산할 수 있다</li>
+<li>☐ 내 서버의 메모리 산 그래프와 캐시 크기 추정치를 제시할 수 있다</li>
+<li>☐ 블로킹 전치가 빠른 이유를 미스 수로 설명할 수 있다</li>
+<li>☐ 성능이 나빠지는 블록 크기와 그 원인을 찾을 수 있다</li>
+<li>☐ 캐시 결과와 KV cache의 연결을 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +38,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

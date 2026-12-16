@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>SM·Warp·Thread·Block</h1><p>3개월 차 · GPU &amp; CUDA</p></section><article class="prose"><h2>실습</h2>
-<p>CUDA vector addition, 작은 커널을 CUDA Graphs로 묶었을 때 launch 오버헤드 비교</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>SM·Warp·Thread·Block</h1><p>GPU 스레드 1만 개는 정말 동시에 돌까? 커널 하나 띄우는 데는 얼마가 들까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CUDA C++ Programming Guide: Programming Model, Hardware Implementation(SIMT Architecture)</li>
+<li>범위: Kirk &amp; Hwu, Programming Massively Parallel Processors 4판 2–4장</li>
+<li>범위: Stanford CS149 또는 CMU 15-418 강의: GPU Architecture &amp; CUDA Programming</li>
+<li>핵심 개념: SIMT와 warp, 블록과 SM 배치, occupancy의 의미, warp divergence, 커널 실행 오버헤드와 CUDA Graphs</li>
+<li>분량: 읽기 4시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>GPU가 실제로 스레드를 어떻게 묶어서 돌리는지 실험으로 드러낸다. 분기 하나, 블록 크기 하나가 바꾸는 것을 숫자로 본다.</p>
+<ol>
+<li>구현: vector add를 블록 크기 32~1024로 바꿔 가며 실행 시간을 잰다</li>
+<li>관찰: threadIdx % 2 와 (threadIdx / 32) % 2 로 분기하는 두 커널을 비교해 warp divergence를 확인한다</li>
+<li>분석: deviceQuery 값(SM 수, SM당 최대 스레드)으로 동시에 상주하는 warp 수를 계산하고 측정과 맞춘다</li>
+<li>디버깅: 블록 크기를 SM 한계보다 크게 잡거나 인덱스를 틀리게 써서 나는 오류를 compute-sanitizer로 잡는다</li>
+<li>개선: 작은 커널 1000개를 반복 실행하는 루프를 CUDA Graph로 바꿔 launch 오버헤드 감소를 잰다</li>
+</ol>
+<p><strong>얻는 능력</strong> GPU 커널의 실행 방식을 하드웨어 단위로 추론하는 능력, launch 오버헤드를 정량화하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ grid·block·warp·SM의 관계를 그림으로 설명할 수 있다</li>
+<li>☐ warp divergence의 비용을 두 커널 비교로 보여 줄 수 있다</li>
+<li>☐ 내 GPU에서 동시에 상주하는 warp 수를 계산할 수 있다</li>
+<li>☐ compute-sanitizer 보고서로 버그 위치를 짚을 수 있다</li>
+<li>☐ CUDA Graph 전후의 시간 차이를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -23,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

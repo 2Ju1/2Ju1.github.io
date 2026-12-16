@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>동기화·Stream·데이터 전송</h1><p>3개월 차 · GPU &amp; CUDA</p></section><article class="prose"><h2>실습</h2>
-<p>CPU-GPU 전송과 연산 겹치기</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>동기화·Stream·데이터 전송</h1><p>GPU가 노는 시간은 어디에 숨어 있을까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CUDA C++ Programming Guide: Asynchronous Concurrent Execution (Streams, Events), Page-Locked Host Memory</li>
+<li>범위: CUDA C++ Best Practices Guide: Data Transfer Between Host and Device</li>
+<li>범위: Nsight Systems User Guide: CUDA Trace 읽는 법</li>
+<li>핵심 개념: pageable과 pinned 메모리, 비동기 복사, stream과 event, 기본 stream의 암묵적 동기화, 복사·연산 겹치기</li>
+<li>분량: 읽기 3시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>Nsight Systems 타임라인에서 GPU가 비어 있는 구간을 찾아 메우는 연습을 한다. 데이터 이동을 연산 뒤로 숨기는 기술은 offloading과 분리 서빙의 기본기다.</p>
+<ol>
+<li>구현: pageable·pinned 메모리로 H2D·D2H 대역폭을 크기별로 잰다</li>
+<li>관찰: 데이터를 N개 조각으로 나눠 복사·연산·복사를 stream N개에 흘리는 파이프라인을 만들고 nsys 타임라인을 본다</li>
+<li>분석: 조각 수에 따른 총 시간을 측정하고 '전송 시간 + 연산 시간'의 겹침 모델과 비교한다</li>
+<li>디버깅: 기본 stream에 cudaMemcpy 하나를 섞어 겹침이 깨지는 버그를 만들고 타임라인으로 찾는다</li>
+<li>개선: 조각 크기를 조정해 가장 빠른 설정을 찾고 그 이유를 대역폭과 launch 비용으로 설명한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 타임라인 프로파일로 GPU 유휴 구간을 찾고 겹침으로 숨기는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ pinned 메모리가 빠른 이유를 DMA로 설명할 수 있다</li>
+<li>☐ 겹침 파이프라인의 nsys 타임라인을 보여 줄 수 있다</li>
+<li>☐ 겹침 모델의 예측과 측정을 비교할 수 있다</li>
+<li>☐ 암묵적 동기화 버그를 타임라인에서 찾을 수 있다</li>
+<li>☐ 최적 조각 크기의 이유를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>

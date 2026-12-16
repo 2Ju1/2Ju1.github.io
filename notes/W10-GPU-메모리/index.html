@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>GPU 메모리 계층</h1><p>3개월 차 · GPU &amp; CUDA</p></section><article class="prose"><h2>실습</h2>
-<p>coalescing, shared memory 등 접근 방식별 성능 비교</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>GPU 메모리 계층</h1><p>같은 데이터를 읽는데 접근 순서만 바꿔도 왜 8배 차이가 날까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CUDA C++ Best Practices Guide: Memory Optimizations (Coalesced Access, Shared Memory, Bank Conflicts)</li>
+<li>범위: Kirk &amp; Hwu, PMPP 4판 5–6장</li>
+<li>범위: FlashAttention 논문 (Dao et al., NeurIPS 2022) 2–3절</li>
+<li>핵심 개념: global·shared·register 메모리, 병합(coalescing), shared memory 뱅크 충돌, 타일링, 데이터 재사용</li>
+<li>분량: 읽기 4시간 · 실습 7시간</li>
+</ul>
+<h2>실습</h2>
+<p>행렬 전치 하나로 GPU 메모리 계층을 전부 지나간다. 2개월 차 CPU 캐시 실험과 같은 질문을 GPU에 던지고, 무엇이 같고 다른지 비교한다.</p>
+<ol>
+<li>구현: stride를 바꾼 복사 커널로 유효 대역폭 곡선을 그린다</li>
+<li>관찰: 전치를 기본형 · shared memory 타일 · 패딩 추가 세 버전으로 만들고 대역폭을 잰다</li>
+<li>분석: Nsight Compute의 Memory Workload Analysis로 각 버전의 트랜잭션 수와 뱅크 충돌을 확인한다</li>
+<li>디버깅: __syncthreads()를 빼먹은 타일 커널의 틀린 결과를 compute-sanitizer racecheck로 잡는다</li>
+<li>개선: 표준 attention과 FlashAttention의 HBM 읽기·쓰기량을 재서 IO 복잡도 주장을 확인한다 (고전 재현)</li>
+</ol>
+<p><strong>얻는 능력</strong> GPU 메모리 접근 패턴을 설계하고 프로파일러로 검증하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ coalescing이 깨지는 접근 패턴을 예로 들 수 있다</li>
+<li>☐ 전치 세 버전의 대역폭을 이론 최대치 대비 %로 제시할 수 있다</li>
+<li>☐ 뱅크 충돌을 Nsight Compute 지표로 보여 주고 패딩으로 없앨 수 있다</li>
+<li>☐ racecheck로 동기화 누락을 찾을 수 있다</li>
+<li>☐ CPU 캐시와 GPU shared memory의 차이를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +38,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>FlashAttention — 다시 읽고 재현: 표준 attention과 FlashAttention의 HBM 읽기·쓰기량을 Nsight Compute로 재서 IO 복잡도 주장 확인</li>
+<li>FlashAttention — 다시 읽고 재현: 표준 attention과 HBM 읽기·쓰기량을 Nsight Compute로 재서 IO 복잡도 주장 확인</li>
 <li><a class="wl" href="/notes/새-GPU-세대-커널/">새 GPU 세대 커널</a> — 이번 주 최신 논문 후보</li>
 </ul>
 <h2>메모</h2></article>

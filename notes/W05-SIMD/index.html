@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU 명령어·파이프라인·SIMD</h1><p>2개월 차 · OS &amp; Architecture</p></section><article class="prose"><h2>실습</h2>
-<p>컴파일 옵션별 성능 비교</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU 명령어·파이프라인·SIMD</h1><p>같은 합계 루프가 컴파일 옵션 하나로 20배 빨라지는 이유는 무엇일까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CS:APP 3판 4장 4.4 (파이프라이닝 개요) · 5장 5.1–5.9, 5.11–5.14</li>
+<li>범위: MIT 6.172 (Fall 2018) 강의: Bentley Rules, Assembly Language &amp; Computer Architecture, C to Assembly</li>
+<li>범위: Intel Intrinsics Guide (AVX2 덧셈·곱셈 몇 개만)</li>
+<li>핵심 개념: CPE와 지연·처리량 한계, 비순차 실행, 루프 펼치기와 다중 누산기, 분기 예측, 자동 벡터화와 SIMD</li>
+<li>분량: 읽기 4시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>내적 하나를 -O0에서 시작해 손으로 최적화해 가며 CPU가 실제로 몇 개의 연산을 동시에 하는지 재 본다. 최종 버전이 하드웨어 상한의 몇 %인지 스스로 계산한다.</p>
+<ol>
+<li>구현: 내적을 기본형 · 4중 펼치기 · 다중 누산기 · AVX2 intrinsics 네 버전으로 만든다</li>
+<li>관찰: 원소당 사이클(CPE)과 perf stat 의 IPC를 버전별로 기록한다</li>
+<li>분석: 부동소수점 덧셈 지연과 처리량으로 각 버전의 이론 CPE를 계산하고 측정값과 맞춘다</li>
+<li>디버깅: -fopt-info-vec-missed 로 컴파일러가 벡터화를 포기한 이유를 읽고 코드를 고친다</li>
+<li>개선: 정렬된 배열과 무작위 배열에서 분기 있는 합계와 분기 없는 합계를 비교해 분기 예측 실패 비용을 잰다</li>
+</ol>
+<p><strong>얻는 능력</strong> 코드의 성능 상한을 하드웨어 수치로 계산하는 능력, 컴파일러가 무엇을 해 주고 무엇을 못 하는지 판단하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 지연 한계와 처리량 한계의 차이를 예시로 설명할 수 있다</li>
+<li>☐ 네 버전의 측정 CPE와 이론 CPE를 표로 비교할 수 있다</li>
+<li>☐ 벡터화 실패 보고서를 읽고 고쳐서 성공시킬 수 있다</li>
+<li>☐ 분기 예측 실패 한 번의 비용을 측정값으로 추정할 수 있다</li>
+<li>☐ 최적화 과정을 영어로 설명하고 꼬리 질문에 답할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -23,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

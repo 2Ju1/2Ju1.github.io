@@ -6,15 +6,32 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU 프로파일링</h1><p>4개월 차 · Performance Engineering</p></section><article class="prose"><h2>실습</h2>
-<p>flame graph로 CPU 병목 분석</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>CPU 프로파일링</h1><p>느린 프로그램을 받았을 때, 어디부터 봐야 할까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: Brendan Gregg, Systems Performance 2판 2장 Methodologies (USE 방법) · 6장 CPUs</li>
+<li>범위: Brendan Gregg, CPU Flame Graphs (brendangregg.com)</li>
+<li>범위: perf wiki 튜토리얼 (perf stat · record · report)</li>
+<li>범위: py-spy 문서</li>
+<li>핵심 개념: 샘플링과 계측 프로파일링, 스택 추적과 플레임 그래프, on-CPU와 off-CPU, USE 방법, Python 프로파일링</li>
+<li>분량: 읽기 3시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>내가 작성하지 않은 실제 프로그램을 받아 30분 안에 병목을 찾는 훈련을 한다. 방법론이 있으면 처음 보는 코드도 무섭지 않다는 걸 확인한다.</p>
+<ol>
+<li>구현: perf record -g 와 FlameGraph 스크립트로 플레임 그래프를 만드는 과정을 스크립트 하나로 묶는다</li>
+<li>관찰: 오픈소스 프로그램 하나(예: 토크나이저, sqlite 쿼리)를 프로파일링해 상위 함수를 찾는다</li>
+<li>분석: USE 방법으로 CPU·메모리·디스크를 차례로 점검해 병목 자원을 판정한다</li>
+<li>디버깅: 심볼이 안 보이는 프로파일(프레임 포인터 누락, JIT)을 고쳐서 다시 읽는다</li>
+<li>개선: 찾은 병목 하나를 고치고 플레임 그래프 전후를 비교한다</li>
+</ol>
+<p><strong>얻는 능력</strong> 처음 보는 프로그램에서 방법론적으로 병목을 찾는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 샘플링 프로파일러의 원리와 한계를 설명할 수 있다</li>
+<li>☐ 플레임 그래프를 읽고 상위 병목 세 개를 짚을 수 있다</li>
+<li>☐ USE 점검표를 채워 병목 자원을 판정할 수 있다</li>
+<li>☐ 심볼 누락 문제를 해결할 수 있다</li>
+<li>☐ 개선 전후 결과를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +39,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>

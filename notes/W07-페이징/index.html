@@ -6,15 +6,31 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>가상 메모리·페이징·TLB</h1><p>2개월 차 · OS &amp; Architecture</p></section><article class="prose"><h2>실습</h2>
-<p>page fault를 측정하고 PagedAttention이 OS 페이징을 본뜬 이유 설명</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>가상 메모리·페이징·TLB</h1><p>4GB를 malloc하면 왜 바로 성공하고, 실제로 메모리를 쓰는 건 언제일까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: OSTEP 13장 Address Spaces · 15장 Address Translation · 18장 Paging · 19장 TLBs · 20장 Smaller Tables · 21장 Beyond Physical Memory</li>
+<li>범위: CS:APP 3판 9장 9.1–9.8</li>
+<li>범위: PagedAttention 논문 (Kwon et al., SOSP 2023) 3–4절</li>
+<li>핵심 개념: 주소 변환, 페이지 테이블과 다단계 테이블, TLB, 페이지 폴트와 지연 할당, 스왑, 메모리 매핑, 큰 페이지</li>
+<li>분량: 읽기 5시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>메모리를 '실제로 만지는 순간' 무슨 일이 일어나는지 페이지 폴트와 TLB 미스로 센다. 그리고 왜 LLM 서빙이 KV cache를 OS처럼 페이지 단위로 관리하게 됐는지 직접 납득한다.</p>
+<ol>
+<li>구현: 큰 배열을 malloc만 할 때, 한 바이트씩 건드릴 때, 페이지마다 한 번씩 건드릴 때의 RSS와 page-faults를 잰다</li>
+<li>관찰: 배열 크기를 늘리며 무작위 접근 시간을 재서 TLB 범위를 넘는 지점을 찾는다</li>
+<li>분석: 투명 큰 페이지(THP)를 켜고 끄며 dTLB 미스와 시간을 비교한다</li>
+<li>디버깅: mmap으로 파일을 매핑해 읽을 때와 read로 읽을 때의 폴트 수 차이를 설명한다</li>
+<li>개선: PagedAttention의 블록 크기를 바꿔 내부 단편화와 커널 속도가 어떻게 바뀌는지 논문 주장과 비교한다 (고전 재현)</li>
+</ol>
+<p><strong>얻는 능력</strong> 메모리 사용량 숫자(VSZ·RSS)를 정확히 해석하는 능력, 페이지 단위 관리 설계의 trade-off를 판단하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 가상 주소가 다단계 페이지 테이블을 거쳐 물리 주소가 되는 과정을 그릴 수 있다</li>
+<li>☐ 지연 할당을 page-faults 숫자로 보여 줄 수 있다</li>
+<li>☐ TLB 범위를 넘는 지점을 측정하고 큰 페이지 효과를 숫자로 보일 수 있다</li>
+<li>☐ PagedAttention 블록 크기 실험 결과를 논문과 비교할 수 있다</li>
+<li>☐ OS 페이징과 PagedAttention의 공통점·차이점을 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +38,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>PagedAttention — 다시 읽고 재현: 블록 크기를 바꿔 가며 내부 단편화와 attention 커널 속도를 직접 측정하고 논문의 선택과 비교</li>
+<li>PagedAttention — 다시 읽고 재현: 블록 크기를 바꿔 가며 내부 단편화와 attention 커널 속도를 측정하고 논문의 선택과 비교</li>
 <li><a class="wl" href="/notes/KV-cache-계층화/">KV cache 계층화</a> — 이번 주 최신 논문 후보</li>
 </ul>
 <h2>메모</h2></article>

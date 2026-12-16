@@ -1,20 +1,37 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PCIe·IPC·인터커넥트 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
+<title>PCIe·P2P·인터커넥트 — Lee Juwon</title><meta name="description" content="서빙과 학습 인프라부터 데이터 분석, 자동화 도구까지 만들며 배운 것들">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>PCIe·IPC·인터커넥트</h1><p>5개월 차 · 소수 GPU 확장</p></section><article class="prose"><h2>실습</h2>
-<p>내 GPU 사이와 CPU↔GPU 대역폭을 실측해 스펙과 비교</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>PCIe·P2P·인터커넥트</h1><p>GPU 두 장 사이의 데이터는 어떤 길로 가고, 그 길은 얼마나 넓을까?</p></section><article class="prose"><h2>자료집</h2>
+<ul>
+<li>범위: CUDA C++ Programming Guide: Peer-to-Peer Memory Access, Unified Virtual Addressing</li>
+<li>범위: NVIDIA cuda-samples: p2pBandwidthLatencyTest 설명</li>
+<li>범위: nvidia-smi topo 출력 읽는 법 (NVIDIA 문서)</li>
+<li>범위: Hugging Face, The Ultra-Scale Playbook (2025) 통신 기초 부분</li>
+<li>핵심 개념: PCIe 세대와 레인, 루트 컴플렉스와 토폴로지, P2P 복사, 지연과 대역폭(α-β 모델), NVLink와의 차이</li>
+<li>분량: 읽기 3시간 · 실습 5시간</li>
+</ul>
+<h2>실습</h2>
+<p>내 서버의 토폴로지를 지도로 그리고, 경로마다 대역폭과 지연을 잰다. 이 숫자로 '이 실험은 GPU 몇 장까지 의미 있나'를 미리 계산할 수 있게 된다.</p>
+<ol>
+<li>구현: nvidia-smi topo -m 과 lspci로 GPU·CPU·NIC 연결 지도를 그린다</li>
+<li>관찰: p2pBandwidthLatencyTest로 GPU 간, H2D·D2H 대역폭과 지연을 잰다</li>
+<li>분석: 메시지 크기별 전송 시간에 α-β 모델을 맞춰 α(지연)와 β(대역폭)를 구한다</li>
+<li>디버깅: P2P가 꺼져 있을 때 데이터가 호스트를 거쳐 가는 것을 측정으로 확인한다</li>
+<li>개선: 측정한 α·β로 다음 주 all-reduce 시간을 미리 예측해 둔다</li>
+</ol>
+<p><strong>얻는 능력</strong> 하드웨어 토폴로지를 읽고 통신 비용을 모델로 예측하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ PCIe 대역폭 이론치를 세대와 레인 수로 계산할 수 있다</li>
+<li>☐ 내 서버 토폴로지 지도를 제시할 수 있다</li>
+<li>☐ α-β 모델 값을 측정으로 구할 수 있다</li>
+<li>☐ P2P 유무에 따른 경로 차이를 보일 수 있다</li>
+<li>☐ NVLink 없는 환경의 한계를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>

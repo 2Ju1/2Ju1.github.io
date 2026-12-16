@@ -24,7 +24,18 @@
   function weekPanel(n) {
     var w = wk(n), m = month(w.month) || { name: '' }, h = '';
     h += '<div class="k">' + n + '주 · ' + esc(m.name) + (D.cur === n ? ' · 이번 주' : '') + '</div><h2>' + esc(w.title) + '</h2>' + bar(w.p);
-    if (w.lab) h += '<h4>실습</h4><p>' + esc(w.lab) + '</p>';
+    if (w.question) h += '<p class="rm-q">' + esc(w.question) + '</p>';
+    h += '<div><h4>자료집</h4>' + (w.packet ? '<a class="rm-pdf" href="' + esc(w.packet) + '">PDF 자료집 열기 ↗</a>' : '<p class="rm-soon">PDF 준비 중 · 아래 범위로 공부해요</p>');
+    if (w.sources.length) h += '<ul class="rm-src">' + w.sources.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (w.ctext) h += '<p class="rm-small">' + esc(w.ctext) + '</p>';
+    if (w.hours) h += '<p class="rm-small">' + esc(w.hours) + '</p>';
+    h += '</div>';
+    if (w.lab || w.steps.length) {
+      h += '<div><h4>실습</h4>' + (w.lab ? '<p>' + esc(w.lab) + '</p>' : '');
+      if (w.steps.length) h += '<ol class="rm-steps">' + w.steps.map(function (x) { var m = x.match(/^([^:]{1,6}):\s*(.*)$/); return '<li>' + (m ? '<b>' + esc(m[1]) + '</b>' + esc(m[2]) : esc(x)) + '</li>'; }).join('') + '</ol>';
+      if (w.gain) h += '<div class="rm-gain"><small>얻는 능력</small>' + esc(w.gain) + '</div>';
+      h += '</div>';
+    }
     if (w.changed) h += '<div class="rm-chg">' + esc(w.changed) + '</div>';
     h += '<div><h4>완료 기준 · Obsidian에서 체크</h4>' + w.crit.map(function (c) { return '<div class="rm-ck' + (c[1] ? ' ok' : '') + '"><i>' + (c[1] ? '☑' : '☐') + '</i><span>' + esc(c[0]) + '</span></div>'; }).join('') + '</div>';
     h += '<div><h4>이번 주 노트 · week: ' + n + '</h4>' + w.slots.map(function (s) {

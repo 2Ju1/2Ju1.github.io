@@ -6,15 +6,33 @@
 <link rel="stylesheet" href="/assets/style.css">
 </head><body><div class="wrap"><div class="sheet">
 <header class="top"><a class="brand" href="/">Lee Juwon</a><nav><a href="/#about">About</a><a href="/projects/">Projects</a><a href="/notes/" aria-current=page>Notes</a><a href="/growth/">Growth</a><a href="/roadmap/">Roadmap</a></nav></header>
-<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>C/C++ 컴파일·링킹·어셈블리</h1><p>1개월 차 · Systems Programming</p></section><article class="prose"><h2>실습</h2>
-<p>소스에서 실행 파일까지 추적하고 CS:APP Bomb Lab 풀기</p>
+<section class="art-h"><a class="crumb" href="/notes/">← NOTES</a><span style="display:flex;flex-wrap:wrap;gap:12px;align-items:center"><span class="kt" style="--c:#e4d6dc">NOTE</span><span class="mono" style="font-size:12px;color:#6f6f6d"></span></span><h1>C/C++ 컴파일·링킹·어셈블리</h1><p>printf는 어디서 왔고, main보다 먼저 실행되는 코드는 누구일까?</p></section><article class="prose"><h2>자료집</h2>
+<div class="pdf"><object data="/assets/W01%20%EC%BB%B4%ED%8C%8C%EC%9D%BC%EA%B3%BC%20%EB%A7%81%ED%82%B9%20%EC%9E%90%EB%A3%8C%EC%A7%91.pdf#view=FitH" type="application/pdf" aria-label="W01 컴파일과 링킹 자료집.pdf"><p>이 브라우저에서는 PDF를 바로 볼 수 없어요.</p></object><a class="pdf-open" href="/assets/W01%20%EC%BB%B4%ED%8C%8C%EC%9D%BC%EA%B3%BC%20%EB%A7%81%ED%82%B9%20%EC%9E%90%EB%A3%8C%EC%A7%91.pdf">PDF 열기 · W01 컴파일과 링킹 자료집.pdf ↗</a></div>
+
+<ul>
+<li>범위: CS:APP 3판 1장 1.1–1.4 · 3장 3.1–3.7 · 7장 7.1–7.13</li>
+<li>범위: CMU 15-213 강의 슬라이드: Machine-Level Programming I–III, Linking</li>
+<li>범위: System V AMD64 ABI 호출 규약 (자료집에 요약 포함)</li>
+<li>핵심 개념: 컴파일 파이프라인, x86-64 레지스터와 호출 규약, 스택 프레임, ELF 섹션과 심볼, 재배치, 동적 링킹(PLT·GOT), 라이브러리 가로채기</li>
+<li>분량: 읽기 4시간 · 실습 6시간</li>
+</ul>
+<h2>실습</h2>
+<p>hello world 한 줄짜리 프로그램을 끝까지 해부한다. 소스가 실행 파일이 되고, 실행 파일이 메모리에 올라가 printf에 도달하기까지 생기는 모든 산출물을 직접 열어 본다.</p>
+<ol>
+<li>구현: gcc -save-temps로 .i .s .o 를 남기고, 같은 함수를 -O0와 -O2로 컴파일해 어셈블리를 나란히 놓는다</li>
+<li>관찰: readelf -S -s -r 로 섹션·심볼·재배치 항목을 읽고, objdump -d 로 call printf 가 PLT를 거치는 것을 찾는다</li>
+<li>분석: gdb로 printf의 첫 호출과 두 번째 호출에서 GOT 값이 어떻게 바뀌는지 따라간다 (lazy binding)</li>
+<li>디버깅: undefined reference, multiple definition 오류를 일부러 만들고 링커 규칙으로 설명한다</li>
+<li>개선: LD_PRELOAD로 malloc·free를 가로채는 작은 라이브러리를 만들어 python -c 'pass' 가 malloc을 몇 번 부르는지 센다</li>
+</ol>
+<p><strong>얻는 능력</strong> 처음 보는 바이너리를 열어 무엇이 어디서 오는지 읽는 능력, 링크 오류를 규칙으로 설명하는 능력, 함수 호출을 가로채 실제 동작을 계측하는 능력</p>
 <h2>완료 기준</h2>
 <ul>
-<li>☐ 자료 없이 개념 설명</li>
-<li>☐ 직접 코드 작성·실행</li>
-<li>☐ 결과가 나온 이유 설명</li>
-<li>☐ 관련 문제 디버깅</li>
-<li>☐ 영어로 설명하고 꼬리 질문에 답하기</li>
+<li>☐ 자료 없이 컴파일 4단계와 각 단계의 입력·출력 파일을 설명할 수 있다</li>
+<li>☐ -O0 함수 하나의 어셈블리를 보고 스택 프레임 그림을 그릴 수 있다</li>
+<li>☐ gdb로 GOT 항목이 첫 호출 뒤 실제 주소로 바뀌는 순간을 보여 줄 수 있다</li>
+<li>☐ 링크 오류 두 가지를 재현하고 강한·약한 심볼 규칙으로 설명할 수 있다</li>
+<li>☐ LD_PRELOAD 계측 라이브러리가 동작하고, 결과 숫자를 영어로 설명할 수 있다</li>
 </ul>
 <h2>개념</h2>
 <ul>
@@ -22,7 +40,7 @@
 </ul>
 <h2>읽을 것</h2>
 <ul>
-<li>최신 논문을 하나 골라 위키링크로 추가</li>
+<li>이번 주 주제와 닿는 최신 논문을 하나 골라 위키링크로 추가</li>
 </ul>
 <h2>메모</h2></article>
 <footer><span>Ewha Womans University · Computer Science</span><nav><a href="https://github.com/2Ju1">GitHub</a><a href="https://www.linkedin.com/in/2ju1">LinkedIn</a><a href="mailto:2276242@ewhain.net">Email</a></nav></footer>
